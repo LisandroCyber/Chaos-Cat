@@ -1,75 +1,89 @@
 # Chaos Cat
 
-Chaos Cat es un juego 2D en pixel art desarrollado en C++ con SFML. Controlás a un gato que puede recorrer una habitación, saltar sobre muebles y tirar objetos para causar un desastre.
+> Un juego de plataformas y sigilo donde un gato convierte la casa en un desastre sin que lo descubran.
 
-Este README describe el estado actual de la rama `CambioMau`: un prototipo jugable con un nivel de cocina, movimiento, colisiones, sonidos y menús.
+**Chaos Cat** es un videojuego 2D en pixel art desarrollado en **C++17** con **SFML**. Controlás a un gato que explora distintas habitaciones, salta entre muebles y tira objetos mientras evita las miradas y reacciones de quienes están en casa.
 
-## Funciones implementadas
+El proyecto está en desarrollo y reúne niveles, personajes, música, efectos de sonido, menús y sistemas de progreso en una aventura felina.
 
-- Menú principal con imagen de fondo y opciones **Jugar** y **Salir**.
-- Menú de pausa con **Continuar** y **Salir**, sobre la partida oscurecida con una capa semitransparente.
-- Confirmación de salida con **Sí** y **No**, tanto al elegir Salir como al cerrar con la X. No aparece seleccionado inicialmente.
-- La actualización de la partida se detiene en los menús y durante la confirmación.
-- Música de fondo en bucle: comienza al jugar, se pausa en la pausa y en la confirmación, y continúa al regresar a la partida.
-- Gato con animaciones de reposo, caminar, agacharse, saltar, sentarse y golpear.
-- Nivel de cocina con dueño visible, heladera, mesa, superficie fija y cuatro objetos: taza, frutero, cacerola y torre de platos.
-- Golpe del gato con efecto de sonido.
-- Objetos que se pueden tirar, caen por gravedad y permanecen visibles en el borde inferior de la ventana.
-- Sonido de impacto al llegar al piso, reproducido una sola vez por caída.
-- Reinicio de los objetos y visualización de hitboxes para depuración.
+## Características
+
+- **Seis niveles** ambientados en la cocina, el living, el patio y sus versiones nocturnas.
+- **Modo infinito** con objetos que vuelven a aparecer y nuevos vigilantes que se incorporan a medida que avanzás.
+- **Sigilo y escondites:** aprovechá los muebles y las zonas ocultas para evitar que te detecten.
+- **Física y plataformas:** corré, saltá, agachate y movete por los muebles de cada escenario.
+- **Objetos interactivos:** golpealos para tirarlos y prestá atención al ruido que hacen al caer.
+- **Enemigos con distintos comportamientos:** dueños, una cámara de vigilancia y un perro reaccionan a lo que ocurre en el nivel.
+- **Progreso guardado:** completá niveles para desbloquear los siguientes.
+- **Tutorial, pausa y configuración:** ajustá el volumen, elegí el esquema de movimiento y activá las herramientas de depuración.
+- **Arte y audio originales** para personajes, escenarios, objetos, música y efectos.
+
+## Cómo se juega
+
+Movete por la habitación y buscá objetos que puedas tirar. Antes de hacer ruido, fijate dónde están los vigilantes y cómo podés esconderte. Si te ven moverte o reaccionan a un objeto que cae, la partida puede terminar.
+
+En los niveles principales, tirá todos los objetos para completar la habitación y desbloquear la siguiente. En el modo infinito, intentá sumar puntos mientras aumenta la vigilancia.
 
 ## Controles
 
-### Durante la partida
+| Tecla | Acción |
+| --- | --- |
+| **A / D** | Caminar a izquierda / derecha |
+| **Shift izquierdo + A / D** | Correr |
+| **Ctrl izquierdo** | Agacharse; combinado con A / D, moverse lentamente |
+| **Espacio** | Saltar |
+| **E** | Golpear un objeto |
+| **Escape** | Pausar o reanudar |
+
+El movimiento puede cambiarse a las **flechas** desde Configuración. En los menús, usá las flechas para elegir, **Enter** para confirmar y el mouse para seleccionar opciones.
+
+### Depuración
+
+Activá **Modo debug** en Configuración para habilitar estas teclas durante la partida:
 
 | Tecla | Acción |
-|---|---|
-| A / D | Moverse a izquierda / derecha |
-| Shift izquierdo + A / D | Correr |
-| Ctrl izquierdo | Agacharse; con A / D, desplazarse lentamente |
-| Espacio | Saltar cuando el gato está apoyado |
-| E | Golpear cuando está apoyado y no está realizando otro golpe |
-| Escape | Pausar o continuar |
-| R | Devolver todos los objetos a sus posiciones iniciales |
-| M | Mostrar la posición del gato en la consola |
+| --- | --- |
+| **H** | Mostrar u ocultar hitboxes |
+| **R** | Reiniciar los objetos del nivel |
+| **P** | Congelar o reanudar los ciclos de los enemigos |
+| **M** | Imprimir la posición del gato en la consola |
 
-### Menús y confirmación
+## Niveles
 
-| Tecla | Acción |
-|---|---|
-| Flechas arriba / abajo | Elegir una opción del menú |
-| Enter | Confirmar la opción |
-| Flechas izquierda / derecha | Elegir Sí o No en la confirmación de salida |
-| Escape | Cancelar la confirmación |
+| # | Escenario | Descripción |
+| --- | --- | --- |
+| 1 | Cocina | Aprendé a moverte y a tirar los primeros objetos. |
+| 2 | Living | Explorá una habitación más amplia con cámara horizontal. |
+| 3 | Patio | Evitá al perro y a la cámara de vigilancia. |
+| 4 | Habitación | Un nuevo escenario con una dueña que puede asomarse por la puerta. |
+| 5 | Cocina de noche | Volvé a la cocina en una ambientación nocturna. |
+| 6 | Living de noche | El living vuelve con cambios de escenario y vigilancia. |
+| ∞ | Modo infinito | Seguí jugando, acumulá puntos y enfrentate a más vigilantes. |
 
-## Mecánicas y física
+Los niveles principales se desbloquean al completar el anterior. El avance y las opciones se guardan localmente en `progreso.dat` y `cfg.dat`.
 
-### Gato y plataformas
+## Compilar en Windows
 
-El movimiento horizontal y la gravedad se calculan en cada actualización. El salto comienza con velocidad vertical negativa y la gravedad la aumenta hasta producir la caída.
+1. Cloná o descargá este repositorio.
+2. Abrí `GameProyect/GameProyect.vcxproj` con Visual Studio.
+3. Seleccioná la configuración **Release** y la plataforma **x64**.
+4. Compilá el proyecto y ejecutá el juego desde la carpeta del proyecto para que encuentre las carpetas `images`, `fonts`, `music` y `sound effects`.
 
-Los muebles y las superficies fijas funcionan como plataformas: el gato puede atravesarlos desde abajo y apoyarse al descender. El apoyo se detecta comparando la base del gato en la actualización anterior con su posición actual. Si deja de tener una superficie debajo, comienza a caer.
+El proyecto está configurado con **C++17** y utiliza **SFML**. La carpeta `GameProyect/SFML` contiene los archivos de desarrollo referenciados por la configuración del proyecto.
 
-El cuerpo del gato usa una hitbox fija de **74 × 110 píxeles**, independiente de la animación. El ataque tiene otra hitbox, ubicada hacia el lado al que mira.
+## Tecnologías
 
-### Objetos
+- **C++17**
+- **SFML**
+- **Visual Studio**
+- Sprites y escenarios en pixel art
 
-Los objetos que todavía no fueron tirados bloquean lateralmente al gato y pueden servir de apoyo. Un golpe frontal o un golpe desde arriba puede lanzarlos.
-
-Al tirarlos reciben velocidad horizontal según la dirección del golpe y un impulso hacia arriba. Luego caen por gravedad. Sus posiciones se corrigen en los bordes laterales de la ventana y su base queda alineada con el borde inferior al aterrizar.
-
-Después del impacto se detienen. Permanecen marcados como tirados y dejan de participar en las colisiones con el gato. No hay rebotes, rotación, fragmentos ni colisiones de los objetos lanzados contra los muebles.
-
-Todos los objetos usan actualmente el mismo sonido `sound effects/vidrioRoto.wav`; la imagen del objeto permanece intacta después de caer.
-
-## Estado actual y pendientes
-
-La idea final es causar caos en distintas habitaciones sin que el dueño descubra al gato. En esta rama, el dueño todavía es una representación gráfica: no se da vuelta, no detecta movimiento y no reacciona al ruido.
-
-Quedan pendientes el tiempo límite, el objetivo de objetos por habitación, el puntaje, las condiciones de victoria y derrota, más niveles, posiciones aleatorias, configuración de controles y audio, y los modos adicionales.
-
-## Integrantes
+## Equipo
 
 - Gunter Bonwit
 - Mauricio Gutierres
 - Lisandro Romero
+
+---
+
+Proyecto académico y personal en desarrollo.
