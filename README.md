@@ -72,17 +72,6 @@ Activá **Modo debug** en Configuración para habilitar estas teclas durante la 
 
 Los niveles principales se desbloquean al completar el anterior. El avance y las opciones se guardan localmente en `progreso.dat` y `cfg.dat`.
 
-## Compilar desde el código fuente
-
-Para jugar, descargá la versión publicada arriba. Si querés compilar o modificar el proyecto:
-
-1. Cloná o descargá este repositorio.
-2. Abrí `GameProyect/GameProyect.vcxproj` con Visual Studio y asegurate de tener instalado el desarrollo de escritorio con C++.
-3. Seleccioná **Release** y **x64**.
-4. Compilá el proyecto y ejecutalo desde la carpeta `GameProyect` para que encuentre las carpetas `images`, `fonts`, `music` y `sound effects`.
-
-El proyecto está configurado con **C++17** y utiliza **SFML**. La carpeta `GameProyect/SFML` contiene los archivos de desarrollo referenciados por el proyecto.
-
 ## Tecnologías
 
 - **C++17**
