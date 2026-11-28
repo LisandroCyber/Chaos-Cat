@@ -4,7 +4,17 @@
 
 **Chaos Cat** es un videojuego 2D en pixel art desarrollado en **C++17** con **SFML**. Controlás a un gato que explora distintas habitaciones, salta entre muebles y tira objetos mientras evita las miradas y reacciones de quienes están en casa.
 
-El proyecto está en desarrollo y reúne niveles, personajes, música, efectos de sonido, menús y sistemas de progreso en una aventura felina.
+## Descargar y jugar
+
+**Última versión: v0.0.1 · Windows x64**
+
+[**Descargar Chaos Cat v0.0.1 (ZIP)**](https://github.com/LisandroCyber/Chaos-Cat/releases/download/v0.0.1/ChaosCat.-.v0.0.1.zip) · [Ver la release y sus notas](https://github.com/LisandroCyber/Chaos-Cat/releases/tag/v0.0.1)
+
+1. Descargá el ZIP de la release.
+2. Extraé todo su contenido en una carpeta, conservando la estructura de archivos.
+3. Abrí el ejecutable incluido para iniciar el juego.
+
+El paquete pesa aproximadamente **274 MB**. Mantené junto al ejecutable las carpetas y archivos extraídos: el juego los necesita para cargar gráficos, música y sonidos.
 
 ## Características
 
@@ -62,14 +72,16 @@ Activá **Modo debug** en Configuración para habilitar estas teclas durante la 
 
 Los niveles principales se desbloquean al completar el anterior. El avance y las opciones se guardan localmente en `progreso.dat` y `cfg.dat`.
 
-## Compilar en Windows
+## Compilar desde el código fuente
+
+Para jugar, descargá la versión publicada arriba. Si querés compilar o modificar el proyecto:
 
 1. Cloná o descargá este repositorio.
-2. Abrí `GameProyect/GameProyect.vcxproj` con Visual Studio.
-3. Seleccioná la configuración **Release** y la plataforma **x64**.
-4. Compilá el proyecto y ejecutá el juego desde la carpeta del proyecto para que encuentre las carpetas `images`, `fonts`, `music` y `sound effects`.
+2. Abrí `GameProyect/GameProyect.vcxproj` con Visual Studio y asegurate de tener instalado el desarrollo de escritorio con C++.
+3. Seleccioná **Release** y **x64**.
+4. Compilá el proyecto y ejecutalo desde la carpeta `GameProyect` para que encuentre las carpetas `images`, `fonts`, `music` y `sound effects`.
 
-El proyecto está configurado con **C++17** y utiliza **SFML**. La carpeta `GameProyect/SFML` contiene los archivos de desarrollo referenciados por la configuración del proyecto.
+El proyecto está configurado con **C++17** y utiliza **SFML**. La carpeta `GameProyect/SFML` contiene los archivos de desarrollo referenciados por el proyecto.
 
 ## Tecnologías
 
